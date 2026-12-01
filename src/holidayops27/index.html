@@ -77,6 +77,11 @@
       <h2>Boxen öffnen</h2>
       <div class="field"><label for="boxes">Anzahl Large Boxes</label><input type="number" id="boxes" min="1" max="5000" value="50" step="1"></div>
       <div class="field"><span></span><button id="open">Öffnen</button></div>
+      <details id="owned" style="margin-top:12px">
+        <summary>Panzer, die ich schon habe</summary>
+        <p class="muted">Bereits besessene Panzer geben bei einem Drop Kompensations-Gold statt eines neuen Panzers. Die Auswahl wird im Browser gespeichert.</p>
+        <div id="owned-list" class="grid2"></div>
+      </details>
       <p class="muted">Simuliert nach den Drop-Raten der Seite. Die Gruppen addieren sich auf 136 %, deshalb werden sie normiert. Tier-VIII–X-Pity (50) und Duplikat-Gold sind eingebaut.</p>
     </section>
 
@@ -203,6 +208,30 @@
     $('foot-gold').textContent = fmt(n * GOLD_BOX) + ' Gold';
   }
 
+  // Auswahl „schon besessen“: Checkboxen für Tier VIII–X und Tier II–V
+  const OWNED_KEY = 'holidayops27-owned';
+  function renderOwned(groups) {
+    const pick = (prefix) => groups.find(g => g.name.startsWith(prefix));
+    const sets = [['high', pick('Tier VIII'), 'Tier VIII–X'], ['low', pick('Tier II'), 'Tier II–V']];
+    let saved = [];
+    try { saved = JSON.parse(localStorage.getItem(OWNED_KEY) || '[]'); } catch (e) {}
+    $('owned-list').innerHTML = sets.map(([g, grp, label]) => `
+      <div><h3>${label}</h3>${grp.unter.map(u => {
+        const key = baseName(u.name);
+        return `<label style="display:flex;gap:8px;align-items:center;justify-content:flex-start;font-weight:400"><input type="checkbox" data-g="${g}" value="${esc(key)}" ${saved.includes(key) ? 'checked' : ''}>${esc(key)}</label>`;
+      }).join('')}</div>`).join('');
+    $('owned-list').querySelectorAll('input').forEach(c => c.addEventListener('change', () => {
+      const keys = [...$('owned-list').querySelectorAll('input:checked')].map(x => x.value);
+      try { localStorage.setItem(OWNED_KEY, JSON.stringify(keys)); } catch (e) {}
+    }));
+  }
+
+  function ownedSets() {
+    const s = { high: new Set(), low: new Set() };
+    document.querySelectorAll('#owned-list input:checked').forEach(c => s[c.dataset.g].add(c.value));
+    return s;
+  }
+
   function renderGroups(groups) {
     $('groups').innerHTML = groups.map(g => `
       <details>
@@ -237,7 +266,8 @@
       gold: 0, res: 0, credits: 0, premDays: 0, dupGold: 0, dupCount: 0, forced: 0,
       high: [], low: [], styles: [], attach: [], deco: 0, tree: 0, listGold: 0
     };
-    const ownedHigh = new Set(), ownedLow = new Set(), ownedStyle = new Set();
+    const own = ownedSets();
+    const ownedHigh = own.high, ownedLow = own.low, ownedStyle = new Set();
     let sinceHigh = 0;   // Boxen seit dem letzten Tier-VIII–X-Treffer
 
     for (let i = 0; i < n; i++) {
@@ -343,6 +373,7 @@
     offers = buildOffers(prices);
     renderGoldTable();
     renderGroups(boxes.drop_gruppen);
+    renderOwned(boxes.drop_gruppen);
   }
 
   $('boxes').addEventListener('input', renderGoldTable);
