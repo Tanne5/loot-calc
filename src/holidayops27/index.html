@@ -400,8 +400,12 @@
     if (!B) return;
     const n = boxCount();
     if (n === 0) { $('result').innerHTML = '<p class="muted">Bitte mindestens 1 Box eingeben.</p>'; return; }
-    renderResult(n, simulate(n));
+    const st = simulate(n);
+    renderResult(n, st);
     renderGoldTable();
+    // Blaue Fußzeile zeigt das Simulationsergebnis statt der reinen Theorie
+    $('foot-n').textContent = fmt(n);
+    $('foot-gold').textContent = fmt(st.gold) + ' Gold ≈ ' + fmt(st.gold * goldPer1k30500() / 1000, 2) + ' CHF';
   }
 
   async function load() {
