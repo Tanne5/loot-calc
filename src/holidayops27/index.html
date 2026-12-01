@@ -296,24 +296,26 @@
     return `<ul class="hits">${items.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
   }
 
+  function rowHtml(label, value) {
+    return `<div style="display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--border)"><span style="color:var(--muted)">${label}</span><b style="font-variant-numeric:tabular-nums">${value}</b></div>`;
+  }
+
   function renderResult(n, st) {
+    const tanks = [...st.high, ...st.low].map(x => x.replace(/ – Duplikat.*$/, '').replace(/\((\w+)\)$/, '(Tier $1)'));
+    const styles = st.styles.filter(x => !x.startsWith('(')).length;
     $('result').innerHTML = `
-      <h2>Ergebnis: ${fmt(n)} Boxen</h2>
-      <div class="stats">
-        <div class="stat"><span>Gold gesamt</span><b>${fmt(st.gold)}</b></div>
-        <div class="stat"><span>Gold aus Drops</span><b>${fmt(st.listGold)}</b></div>
-        <div class="stat"><span>Ressourcen</span><b>${fmt(st.res)}</b></div>
-        <div class="stat"><span>Credits (Drops)</span><b>${fmt(st.credits)}</b></div>
-        <div class="stat"><span>Premium-Tage (Drops)</span><b>${fmt(st.premDays)}</b></div>
-        <div class="stat"><span>Duplikat-Gold</span><b>${fmt(st.dupGold)}</b></div>
-        <div class="stat"><span>Tier VIII–X Premium</span><b>${st.high.length}</b></div>
-        <div class="stat"><span>Pity-Garantien</span><b>${st.forced}</b></div>
-      </div>
-      <h3>Tier VIII–X Premium (${st.high.length})</h3>${list(st.high)}
-      <h3>Tier II–V Premium (${st.low.length})</h3>${list(st.low)}
-      <h3>3D-Styles (${st.styles.length})</h3>${list(st.styles)}
-      <h3>3D-Attachments (${st.attach.length})</h3>${list(st.attach)}
-      <h3>Dekorationen</h3><p>${fmt(st.deco)} Dekorationen, ${fmt(st.tree)} Tree Colors</p>
+      <h2>Ergebnis für ${fmt(n)} Boxen</h2>
+      ${rowHtml('Credits', fmt(st.credits))}
+      ${rowHtml('Tage WoT Premium', fmt(st.premDays))}
+      ${rowHtml('Gold (regulär)', fmt(st.gold - st.dupGold))}
+      ${rowHtml('Gold (Kompensation)', fmt(st.dupGold))}
+      ${rowHtml('Dekorationen', fmt(st.deco))}
+      ${rowHtml('Tree Colours', fmt(st.tree))}
+      ${rowHtml('Holiday-Ops-Ressourcen', fmt(st.res))}
+      ${rowHtml('3D-Styles', fmt(styles))}
+      ${rowHtml('3D-Attachments', fmt(st.attach.length))}
+      <h3>Panzer</h3>
+      ${tanks.length ? tanks.map(t => rowHtml('TANK', esc(t))).join('') : '<p class="muted">keine</p>'}
       <p class="muted">Eine Simulation, keine Garantie für den Ausgang. Ein neuer Klick auf „Öffnen“ würfelt neu.</p>`;
   }
 
