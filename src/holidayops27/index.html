@@ -339,7 +339,13 @@
   }
 
   function renderResult(n, st) {
-    const tanks = [...st.high, ...st.low].map(x => x.replace(/ – Duplikat.*$/, '').replace(/\((\w+)\)$/, '(Tier $1)'));
+    // Panzer zählen statt einzeln auflisten, z. B. „T-26A ×4“
+    const counts = {};
+    [...st.high, ...st.low].forEach(x => {
+      const k = x.replace(/ – Duplikat.*$/, '').replace(/ \([^)]*\)$/, '');
+      counts[k] = (counts[k] || 0) + 1;
+    });
+    const tankRows = Object.entries(counts).sort((a, b) => b[1] - a[1]);
     const styles = st.styles.filter(x => !x.startsWith('(')).length;
     $('result').innerHTML = `
       <h2>Ergebnis für ${fmt(n)} Boxen</h2>
@@ -354,7 +360,7 @@
       ${rowHtml('3D-Styles', fmt(styles))}
       ${rowHtml('3D-Attachments', fmt(st.attach.length))}
       <h3>Panzer</h3>
-      ${tanks.length ? tanks.map(t => rowHtml('TANK', esc(t))).join('') : '<p class="muted">keine</p>'}
+      ${tankRows.length ? tankRows.map(([k, c]) => rowHtml(esc(k), c + '×')).join('') : '<p class="muted">keine</p>'}
       <p class="muted">Eine Simulation, keine Garantie für den Ausgang. Ein neuer Klick auf „Öffnen“ würfelt neu.</p>`;
   }
 
