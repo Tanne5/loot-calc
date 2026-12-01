@@ -213,8 +213,10 @@
   function renderOwned(groups) {
     const pick = (prefix) => groups.find(g => g.name.startsWith(prefix));
     const sets = [['high', pick('Tier VIII'), 'Tier VIII–X'], ['low', pick('Tier II'), 'Tier II–V']];
-    let saved = [];
-    try { saved = JSON.parse(localStorage.getItem(OWNED_KEY) || '[]'); } catch (e) {}
+    let saved = null;
+    try { saved = JSON.parse(localStorage.getItem(OWNED_KEY) || 'null'); } catch (e) {}
+    // Standard: alle Tier-VIII–X-Panzer besessen, Tier II–V nicht
+    if (!Array.isArray(saved)) saved = sets[0][1].unter.map(u => baseName(u.name));
     $('owned-list').innerHTML = sets.map(([g, grp, label]) => `
       <div><h3>${label}</h3>${grp.unter.map(u => {
         const key = baseName(u.name);
