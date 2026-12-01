@@ -11,12 +11,16 @@
   }
   :root[data-theme="dark"] { --bg:#141416; --card:#1f1f23; --text:#f0f0ee; --muted:#a2a29b; --accent:#86b3ea; --good:#5fd08f; --border:#34343b; --chip:#23303f; }
   * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
-  .wrap { max-width:1320px; margin:0 auto; padding:24px 20px 48px; display:grid; grid-template-columns: 460px 1fr; gap:24px; align-items:start; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .wrap { max-width:1320px; margin:0 auto; padding:16px 14px 32px; display:grid; grid-template-columns: 460px 1fr; gap:14px; align-items:start; }
   header { grid-column:1 / -1; }
   h1 { font-size:30px; margin:0 0 4px; }
   .sub { color:var(--muted); margin:0 0 4px; }
-  .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:20px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:12px 14px; }
+  #owned-list { display:grid; grid-template-columns:repeat(auto-fill, minmax(200px,1fr)); gap:2px 16px; }
+  #owned-list h3 { margin:6px 0 2px; font-size:14px; }
+  #owned summary { padding:2px 0; }
+  #owned .muted { margin:4px 0 6px; }
   h2 { font-size:20px; margin:0 0 12px; }
   h3 { font-size:17px; margin:18px 0 6px; }
   aside.card { position:static; }
@@ -74,14 +78,17 @@
 
   <main>
     <section class="card">
+      <details id="owned" open>
+        <summary>Panzer, die ich schon habe</summary>
+        <p class="muted">Bereits besessene Panzer geben bei einem Drop Kompensations-Gold statt eines neuen Panzers. Die Auswahl wird im Browser gespeichert.</p>
+        <div id="owned-list"></div>
+      </details>
+    </section>
+
+    <section class="card" style="margin-top:12px">
       <h2>Boxen öffnen</h2>
       <div class="field"><label for="boxes">Anzahl Large Boxes</label><input type="number" id="boxes" min="1" max="5000" value="50" step="1"></div>
       <div class="field"><span></span><button id="open">Öffnen</button></div>
-      <details id="owned" style="margin-top:12px">
-        <summary>Panzer, die ich schon habe</summary>
-        <p class="muted">Bereits besessene Panzer geben bei einem Drop Kompensations-Gold statt eines neuen Panzers. Die Auswahl wird im Browser gespeichert.</p>
-        <div id="owned-list" class="grid2"></div>
-      </details>
       <p class="muted">Simuliert nach den Drop-Raten der Seite. Die Gruppen addieren sich auf 136 %, deshalb werden sie normiert. Tier-VIII–X-Pity (50) und Duplikat-Gold sind eingebaut.</p>
     </section>
 
