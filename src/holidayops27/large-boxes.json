@@ -1,0 +1,128 @@
+{
+  "event": "Holiday Ops 2027",
+  "stand": "2026-12-01",
+  "quellen": [
+    "https://worldoftanks.asia/en/news/general-news/holiday-ops-2027-large-boxes/",
+    "https://worldoftanks.asia/ko/news/general-news/holiday-ops-2027-large-boxes/"
+  ],
+  "zeitraum": { "start": "2026-12-04", "ende": "2027-01-11" },
+  "garantiert_pro_box": { "gold": 250, "ressourcen_boxtyp": 50, "ressourcen_zufall": 150 },
+  "drop_gruppen": [
+    {
+      "name": "Items aus Liste",
+      "rate": 85.94,
+      "unter": [
+        { "name": "250 Gold", "anteil": 17.45 },
+        { "name": "500 Gold", "anteil": 5.82 },
+        { "name": "1000 Gold", "anteil": 1.94 },
+        { "name": "100000 Credits", "anteil": 23.30 },
+        { "name": "500000 Credits", "anteil": 8.73 },
+        { "name": "1 Tag Premium", "anteil": 30.16 },
+        { "name": "3 Tage Premium", "anteil": 8.73 },
+        { "name": "7 Tage Premium", "anteil": 3.87 }
+      ]
+    },
+    {
+      "name": "Tier VIII-X Premium",
+      "rate": 2.4,
+      "unter": [
+        { "name": "FV4602 Victorious (X)", "anteil": 5.42 },
+        { "name": "AMX 29 Belier (X)", "anteil": 5.42 },
+        { "name": "Kolczatka (IX)", "anteil": 20.83 },
+        { "name": "Donnola (IX)", "anteil": 20.83 },
+        { "name": "HWK 40 (IX)", "anteil": 20.83 },
+        { "name": "XM94 Shadow (VIII)", "anteil": 26.67 }
+      ]
+    },
+    {
+      "name": "3D-Style",
+      "rate": 5,
+      "unter": [
+        { "name": "Survivalist (Object 430U)", "anteil": 10 },
+        { "name": "Neon Night (Type 71)", "anteil": 10 },
+        { "name": "Janus (Kampfpanzer 67)", "anteil": 10 },
+        { "name": "Coldstone (Concept No. 5)", "anteil": 9 },
+        { "name": "Horologium (AMX 50 Foch B / 155)", "anteil": 9 },
+        { "name": "Bazyliszek (CS-63)", "anteil": 10 },
+        { "name": "Coastguard (BZ-75)", "anteil": 11 },
+        { "name": "Special Delivery (Char Futur 4)", "anteil": 11 },
+        { "name": "Law of the Jungle (Rheinmetall Panzerwagen)", "anteil": 10 },
+        { "name": "Polar Storm (Kunze Panzer)", "anteil": 10 }
+      ],
+      "hinweis": "Jeder Style nur einmal pro Account."
+    },
+    {
+      "name": "3D-Attachment",
+      "rate": 6,
+      "unter": [
+        { "name": "Old-School TV (Nostalgia, legendär)", "anteil": 2 },
+        { "name": "LAN Party PCs (Nostalgia, episch)", "anteil": 5.83 },
+        { "name": "Retro Lightgun Console (Nostalgia)", "anteil": 8.51 },
+        { "name": "VHS Collection (Nostalgia)", "anteil": 8.5 },
+        { "name": "Home Stereo System (Nostalgia)", "anteil": 8.5 },
+        { "name": "Anemometer (Frozen, legendär)", "anteil": 2 },
+        { "name": "Heavy-Duty Headlamps (Frozen, episch)", "anteil": 5.83 },
+        { "name": "Supply Sled (Frozen)", "anteil": 8.5 },
+        { "name": "Polar Survival Tools (Frozen)", "anteil": 8.5 },
+        { "name": "Generator and Jerrycans (Frozen)", "anteil": 8.5 },
+        { "name": "Popcorn Cannon (Rolling Kitchen, legendär)", "anteil": 2 },
+        { "name": "Neon Noodle Sign (Rolling Kitchen, episch)", "anteil": 5.83 },
+        { "name": "Copper Hot Pot (Rolling Kitchen)", "anteil": 8.5 },
+        { "name": "Baozi Station (Rolling Kitchen)", "anteil": 8.5 },
+        { "name": "Street Kitchen (Rolling Kitchen)", "anteil": 8.5 }
+      ],
+      "hinweis": "Reihenfolge der Gutschrift: zuerst alle Attachments, die noch nicht besessen werden."
+    },
+    {
+      "name": "Tier II-V Premium",
+      "rate": 11.66,
+      "unter": [
+        { "name": "Pz.Kpfw. T 34 747 (r) (V)", "anteil": 6 },
+        { "name": "E 10 (V)", "anteil": 6 },
+        { "name": "A20 (IV)", "anteil": 24.53 },
+        { "name": "T-26A (III)", "anteil": 31.73 },
+        { "name": "Christie M1921 (II)", "anteil": 31.74 }
+      ]
+    },
+    {
+      "name": "Dekoration",
+      "rate": 25,
+      "unter": [
+        { "name": "48 Dekorationen (je)", "anteil": 1.754, "anzahl": 48 },
+        { "name": "9 Tree Colors (je)", "anteil": 1.754, "anzahl": 9 }
+      ],
+      "hinweis": "Dekorationen wiederholen sich nicht. Die Unter-Anteile addieren sich auf 99,98 %."
+    }
+  ],
+  "hinweis_raten": "Summe der Gruppen = 136 %. Die Seite erklaert das nicht. Die Unter-Anteile je Gruppe addieren sich auf 100 %.",
+  "pity": { "tier_viii_x_premium_garantie_nach": 50, "chance_pro_box": 0.024 },
+  "bonus": "Mind. 10 Boxen oeffnen und Festive Atmosphere Level X erreichen: Tier IX Premium Chinese Ziqiang",
+  "duplikat_gold": {
+    "FV4602 Victorious": 22500, "AMX 29 Belier": 22500, "HWK 40": 11050, "Kolczatka": 10350,
+    "Donnola": 8825, "XM94 Shadow": 6750, "E 10": 1500, "Pz.Kpfw. T 34 747 (r)": 1500,
+    "A20": 950, "Christie M1921": 500, "T-26A": 500
+  },
+  "bundles": {
+    "alle_vier_typen": [
+      { "boxen": 12, "rabatt": 10 }, { "boxen": 28, "rabatt": 20 }, { "boxen": 80, "rabatt": 33 },
+      { "boxen": 160, "rabatt": 35 }, { "boxen": 240, "rabatt": 40 }
+    ],
+    "pro_typ": [
+      { "boxen": 3, "rabatt": 0 }, { "boxen": 11, "rabatt": 9 }, { "boxen": 25, "rabatt": 20 }, { "boxen": 75, "rabatt": 33 }
+    ],
+    "preise_eur": [
+      { "boxen": 3, "typ": "pro Typ", "rabatt": 0, "eur": 5.99 },
+      { "boxen": 11, "typ": "pro Typ", "rabatt": 9, "eur": 19.99 },
+      { "boxen": 12, "typ": "alle 4 Typen", "rabatt": 10, "eur": 21.59 },
+      { "boxen": 25, "typ": "pro Typ", "rabatt": 20, "eur": 39.99 },
+      { "boxen": 28, "typ": "alle 4 Typen", "rabatt": 20, "eur": 44.79 },
+      { "boxen": 75, "typ": "pro Typ", "rabatt": 33, "eur": 99.99 },
+      { "boxen": 80, "typ": "alle 4 Typen", "rabatt": 33, "eur": 106.99 },
+      { "boxen": 160, "typ": "alle 4 Typen", "rabatt": 35, "eur": 207.99 },
+      { "boxen": 240, "typ": "alle 4 Typen", "rabatt": 40, "eur": 287.99 }
+    ],
+    "preise_hinweis": "EUR-Store. 2026 laut The Armored Patrol (06.12.2025) und Google-Uebersicht; 2025 laut Uebersicht identisch. Nicht direkt auf wargaming.net geprueft.",
+    "preise_chf": null,
+    "preise_quelle": "https://wargaming.net/shop/wot/holiday_ops/"
+  }
+}

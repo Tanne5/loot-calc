@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Large Box Calc – Holiday Ops 27</title>
+<style>
+  :root { --bg:#f4f4f2; --card:#ffffff; --text:#1b1b19; --muted:#66665f; --accent:#2f6aa8; --good:#2e8b57; --border:#dadad4; --chip:#eaf1fa; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --bg:#141416; --card:#1f1f23; --text:#f0f0ee; --muted:#a2a29b; --accent:#86b3ea; --good:#5fd08f; --border:#34343b; --chip:#23303f; }
+  }
+  :root[data-theme="dark"] { --bg:#141416; --card:#1f1f23; --text:#f0f0ee; --muted:#a2a29b; --accent:#86b3ea; --good:#5fd08f; --border:#34343b; --chip:#23303f; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .wrap { max-width:1320px; margin:0 auto; padding:24px 20px 48px; display:grid; grid-template-columns: 460px 1fr; gap:24px; align-items:start; }
+  header { grid-column:1 / -1; }
+  h1 { font-size:30px; margin:0 0 4px; }
+  .sub { color:var(--muted); margin:0 0 4px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:20px; }
+  .card + .card { margin-top:20px; }
+  h2 { font-size:20px; margin:0 0 12px; }
+  h3 { font-size:17px; margin:16px 0 8px; }
+  aside.card { position:sticky; top:16px; }
+  table { width:100%; border-collapse:collapse; font-size:15px; }
+  th, td { padding:8px 6px; text-align:right; border-bottom:1px solid var(--border); }
+  th:first-child, td:first-child { text-align:left; }
+  th { color:var(--muted); font-weight:600; font-size:13px; text-transform:uppercase; letter-spacing:.03em; }
+  tr.best td { color:var(--good); font-weight:700; }
+  td.nval { font-variant-numeric:tabular-nums; }
+  tr.foot td { font-weight:700; color:var(--accent); border-top:2px solid var(--accent); border-bottom:none; text-align:left; font-size:16px; padding-top:12px; }
+  .tag { display:inline-block; font-size:12px; background:var(--chip); color:var(--accent); border-radius:6px; padding:1px 6px; margin-left:6px; }
+  .zugabe { color:var(--muted); font-size:13px; display:block; }
+  .field { display:flex; justify-content:space-between; align-items:center; gap:12px; margin:12px 0; }
+  .field label { font-weight:600; }
+  input[type=number], select { font:inherit; padding:8px 10px; border:1px solid var(--border); border-radius:8px; background:var(--bg); color:var(--text); }
+  input[type=number] { width:140px; text-align:right; }
+  select { width:100%; }
+  .stat { display:flex; justify-content:space-between; gap:12px; padding:10px 0; border-bottom:1px dashed var(--border); }
+  .stat:last-child { border-bottom:none; }
+  .stat b { font-variant-numeric:tabular-nums; font-size:18px; }
+  .big { font-size:34px; font-weight:800; color:var(--accent); font-variant-numeric:tabular-nums; }
+  .muted { color:var(--muted); font-size:14px; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(120px,1fr)); gap:10px; margin:8px 0 4px; }
+  .item { text-align:center; font-size:13px; color:var(--muted); }
+  .item img { width:100%; height:84px; object-fit:contain; background:var(--bg); border-radius:8px; }
+  details { margin-top:10px; }
+  summary { cursor:pointer; font-weight:600; font-size:16px; padding:6px 0; }
+  .err { border-color:#c0504d; color:#c0504d; }
+  code { background:var(--chip); padding:1px 5px; border-radius:5px; font-size:14px; }
+  @media (max-width: 900px) {
+    .wrap { grid-template-columns:1fr; padding:16px; }
+    aside.card { position:static; }
+    .grid2 { grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Large Box Calc · Holiday Ops 27</h1>
+    <p class="sub">Preise in CHF inkl. MwSt. · Quellen: <code>general/prices.json</code>, <code>holidayops27/large-boxes.json</code></p>
+  </header>
+
+  <aside class="card" id="goldpanel">
+    <h2>Goldpreise</h2>
+    <p class="muted">CHF pro 1.000 Gold, sortiert nach Preis. Bundles enthalten zusätzlich Credits/Premium; hier zählt nur das Gold.</p>
+    <table>
+      <thead><tr><th>Angebot</th><th>Gold</th><th>CHF</th><th>CHF/1k</th><th>Wert OP27</th></tr></thead>
+      <tbody id="gold-rows"><tr><td colspan="5" class="muted">lädt …</td></tr></tbody>
+      <tfoot><tr class="foot"><td colspan="5">Gold by OP27: <span id="foot-n">50</span> Boxen = <span id="foot-gold">–</span></td></tr></tfoot>
+    </table>
+  </aside>
+
+  <main>
+    <section class="card">
+      <h2>Rechner</h2>
+      <div class="field"><label for="offer">Gold-Angebot für die Berechnung</label><select id="offer"></select></div>
+      <div class="field"><label for="boxes">Anzahl Large Boxes</label><input type="number" id="boxes" min="0" value="50" step="1"></div>
+      <div class="field"><label for="bundle">Bundle (EUR, 2025/2026)</label><select id="bundle"></select></div>
+      <div class="field"><label for="eurchf">Kurs EUR → CHF</label><input type="number" id="eurchf" min="0" value="0.94" step="0.01"></div>
+      <div class="field"><label for="price">Eigener Preis pro Box (CHF)</label><input type="number" id="price" min="0" value="0" step="0.01"></div>
+      <div class="field"><label for="discount">Bundle-Rabatt (%)</label><input type="number" id="discount" min="0" max="100" value="0" step="1"></div>
+      <p class="muted">Bundle-Preise in EUR (Store, 2025 und 2026 gleich laut Quellen). Bundle wählen setzt die Boxenzahl. Der Kurs ist eine Annahme (~0,93–0,95), bitte anpassen. Ohne Bundle zählt der eigene CHF-Preis pro Box.</p>
+    </section>
+
+    <div class="grid2" style="margin-top:20px">
+      <section class="card">
+        <h2>Kosten & Gold</h2>
+        <div class="stat"><span>Gesamtkosten</span><b id="cost">–</b></div>
+        <div class="stat"><span>Kosten pro Box</span><b id="cost-box">–</b></div>
+        <div class="stat"><span>Gold-Wert pro Box</span><b id="gold-value">–</b></div>
+        <div class="stat"><span>Gold-Wert gesamt</span><b id="gold-total-value">–</b></div>
+        <div class="stat"><span>Gold-Wert minus Kosten</span><b id="net">–</b></div>
+        <div class="stat"><span>Gold gesamt</span><b id="total-gold">–</b></div>
+      </section>
+      <section class="card">
+        <h2>Tier VIII–X Premium</h2>
+        <div class="stat"><span>Chance pro Box</span><b id="p-box">–</b></div>
+        <div class="stat"><span>Chance mind. ein Treffer</span><b id="p-hit">–</b></div>
+        <div class="stat"><span>Garantie ab</span><b id="pity">–</b></div>
+        <p class="muted">Bei 50 Öffnungen ohne Treffer ist der nächste garantiert. Der Zähler resettet sich bei einem Treffer.</p>
+      </section>
+    </div>
+
+    <section class="card" style="margin-top:20px">
+      <h2>Drop-Gruppen</h2>
+      <p class="muted">Die Gruppen addieren sich auf 136 %. Die Seite erklärt das nicht.</p>
+      <div id="groups"></div>
+    </section>
+
+    <section class="card" style="margin-top:20px">
+      <h2>Items & Bilder</h2>
+      <details open>
+        <summary>Tier VIII–X Premium</summary>
+        <div class="grid">
+          <div class="item"><img loading="lazy" src="https://content-wg.gcdn.co/locdoc/rich-article/ho_2027_large_boxes/assets/img/components/reward-group/fv4602_victorious.6033b0.png" alt="FV4602 Victorious">FV4602 Victorious (X)</div>
+          <div class="item"><img loading="lazy" src="https://content-wg.gcdn.co/locdoc/rich-article/ho_2027_large_boxes/assets/img/components/reward-group/amx29_belier.e6a622.png" alt="AMX 29 Belier">AMX 29 Bélier (X)</div>
+          <div class="item"><img loading="lazy" src="https://content-wg.gcdn.co/locdoc/rich-article/ho_2027_large_boxes/assets/img/components/reward-group/pl44_kolczatka.d079df.png" alt="Kolczatka">Kolczatka (IX)</div>
+          <div class="item"><img loading="lazy" src="https://content-wg.gcdn.co/locdoc/rich-article/ho_2027_large_boxes/assets/img/components/reward-group/it38_donnola.4a20ef.png" alt="Donnola">Donnola (IX)</div>
+          <div class="item"><img loading="lazy" src="https://content-wg.gcdn.co/locdoc/rich-article/ho_2027_large_boxes/assets/img/components/reward-group/hwk_40.b92962.png" alt="HWK 40">HWK 40 (IX)</div>
+          <div class="item"><img loading="lazy" src="https://content-wg.gcdn.co/locdoc/rich-article/ho_2027_large_boxes/assets/img/components/reward-group/xm94_shadow.b74e70.png" alt="XM94 Shadow">XM94 Shadow (VIII)</div>
+        </div>
+      </details>
+      <details>
+        <summary>Tier II–V Premium</summary>
+        <div class="grid">
+          <div class="item"><img loading="lazy" src="https://content-wg.gcdn.co/locdoc/rich-article/ho_2027_large_boxes/assets/img/components/reward-group/pzkpfw_t_34_747_r.c0fb4a.png" alt="T 34 747 (r)">Pz.Kpfw. T 34 747 (r) (V)</div>
+          <div class="item"><img loading="lazy" src="https://content-wg.gcdn.co/locdoc/rich-article/ho_2027_large_boxes/assets/img/components/reward-group/e_10.ac2616.png" alt="E 10">E 10 (V)</div>
+          <div class="item"><img loading="lazy" src="https://content-wg.gcdn.co/locdoc/rich-article/ho_2027_large_boxes/assets/img/components/reward-group/gb160_a20.876274.png" alt="A20">A20 (IV)</div>
+          <div class="item"><img loading="lazy" src="https://content-wg.gcdn.co/locdoc/rich-article/ho_2027_large_boxes/assets/img/components/reward-group/r241_t_26_76.e40a32.png" alt="T-26A">T-26A (III)</div>
+          <div class="item"><img loading="lazy" src="https://content-wg.gcdn.co/locdoc/rich-article/ho_2027_large_boxes/assets/img/components/reward-group/christie_m1921.f3f352.png" alt="Christie M1921">Christie M1921 (II)</div>
+        </div>
+      </details>
+      <details>
+        <summary>3D-Styles</summary>
+        <div class="grid">
+          <div class="item"><img loading="lazy" src="https://content-wg.gcdn.co/locdoc/rich-article/ho_2027_large_boxes/assets/img/components/reward-group/object_430_u.37c078.png" alt="Survivalist">Survivalist (Obj. 430U)</div>
+          <div class="item"><img loading="lazy" src="https://content-wg.gcdn.co/locdoc/rich-article/ho_2027_large_boxes/assets/img/components/reward-group/j40_type_71.9e2f9e.png" alt="Neon Night">Neon Night (Type 71)</div>
+          <div class="item"><img loading="lazy" src="https://content-wg.gcdn.co/locdoc/rich-article/ho_2027_large_boxes/assets/img/components/reward-group/g198_kampfpanzer_67.163c48.png" alt="Janus">Janus (Kpfw. 67)</div>
+          <div class="item"><img loading="lazy" src="https://content-wg.gcdn.co/locdoc/rich-article/ho_2027_large_boxes/assets/img/components/reward-group/gb120_concept_no_5.9a9a63.png" alt="Coldstone">Coldstone (Concept 5)</div>
+          <div class="item"><img loading="lazy" src="https://content-wg.gcdn.co/locdoc/rich-article/ho_2027_large_boxes/assets/img/components/reward-group/f64_amx_50fosh_b.188b53.png" alt="Horologium">Horologium (AMX 50 Foch)</div>
+          <div class="item"><img loading="lazy" src="https://content-wg.gcdn.co/locdoc/rich-article/ho_2027_large_boxes/assets/img/components/reward-group/pi21_cs_63.ff4a3f.png" alt="Bazyliszek">Bazyliszek (CS-63)</div>
+          <div class="item"><img loading="lazy" src="https://content-wg.gcdn.co/locdoc/rich-article/ho_2027_large_boxes/assets/img/components/reward-group/ch48_bz_75.a09ff8.png" alt="Coastguard">Coastguard (BZ-75)</div>
+          <div class="item"><img loading="lazy" src="https://content-wg.gcdn.co/locdoc/rich-article/ho_2027_large_boxes/assets/img/components/reward-group/f114_projet_4_1.a437c2.png" alt="Special Delivery">Special Delivery (Futur 4)</div>
+          <div class="item"><img loading="lazy" src="https://content-wg.gcdn.co/locdoc/rich-article/ho_2027_large_boxes/assets/img/components/reward-group/g125_spz_57_rh.59ab68.png" alt="Law of the Jungle">Law of the Jungle (Panzerwagen)</div>
+          <div class="item"><img loading="lazy" src="https://content-wg.gcdn.co/locdoc/rich-article/ho_2027_large_boxes/assets/img/components/reward-group/g147_kunze_panzer.f31e9d.png" alt="Polar Storm">Polar Storm (Kunze)</div>
+        </div>
+      </details>
+      <details>
+        <summary>3D-Attachments (15)</summary>
+        <div class="grid">
+          <div class="item"><img loading="lazy" src="https://content-wg.gcdn.co/locdoc/rich-article/ho_2027_large_boxes/assets/img/components/reward-group/1_retro_tv.775751.png" alt="Old-School TV">Old-School TV (Legendär)</div>
+          <div class="item"><img loading="lazy" src="https://content-wg.gcdn.co/locdoc/rich-article/ho_2027_large_boxes/assets/img/components/reward-group/3_retro_lan.eff83d.png" alt="LAN Party PCs">LAN Party PCs (Episch)</div>
+          <div class="item"><img loading="lazy" src="https://content-wg.gcdn.co/locdoc/rich-article/ho_2027_large_boxes/assets/img/components/reward-group/2_retro_console.5f4aab.png" alt="Retro Lightgun Console">Retro Lightgun Console</div>
+          <div class="item"><img loading="lazy" src="https://content-wg.gcdn.co/locdoc/rich-article/ho_2027_large_boxes/assets/img/components/reward-group/4_retro_shelf.e152ae.png" alt="VHS Collection">VHS Collection</div>
+          <div class="item"><img loading="lazy" src="https://content-wg.gcdn.co/locdoc/rich-article/ho_2027_large_boxes/assets/img/components/reward-group/5_retro_party.189633.png" alt="Home Stereo System">Home Stereo System</div>
+          <div class="item"><img loading="lazy" src="https://content-wg.gcdn.co/locdoc/rich-article/ho_2027_large_boxes/assets/img/components/reward-group/3_polar_anemometer.491e51.png" alt="Anemometer">Anemometer (Legendär)</div>
+          <div class="item"><img loading="lazy" src="https://content-wg.gcdn.co/locdoc/rich-article/ho_2027_large_boxes/assets/img/components/reward-group/1_polar_lights.e7d9d3.png" alt="Heavy-Duty Headlamps">Heavy-Duty Headlamps (Episch)</div>
+          <div class="item"><img loading="lazy" src="https://content-wg.gcdn.co/locdoc/rich-article/ho_2027_large_boxes/assets/img/components/reward-group/4_polar_sledge.4d92f6.png" alt="Supply Sled">Supply Sled</div>
+          <div class="item"><img loading="lazy" src="https://content-wg.gcdn.co/locdoc/rich-article/ho_2027_large_boxes/assets/img/components/reward-group/2_polar_drill.6513e4.png" alt="Polar Survival Tools">Polar Survival Tools</div>
+          <div class="item"><img loading="lazy" src="https://content-wg.gcdn.co/locdoc/rich-article/ho_2027_large_boxes/assets/img/components/reward-group/5_polar_equipment.100dec.png" alt="Generator and Jerrycans">Generator and Jerrycans</div>
+          <div class="item"><img loading="lazy" src="https://content-wg.gcdn.co/locdoc/rich-article/ho_2027_large_boxes/assets/img/components/reward-group/3_takeout_popcorn.f949d1.png" alt="Popcorn Cannon">Popcorn Cannon (Legendär)</div>
+          <div class="item"><img loading="lazy" src="https://content-wg.gcdn.co/locdoc/rich-article/ho_2027_large_boxes/assets/img/components/reward-group/1_takeout_neon.9a85d2.png" alt="Neon Noodle Sign">Neon Noodle Sign (Episch)</div>
+          <div class="item"><img loading="lazy" src="https://content-wg.gcdn.co/locdoc/rich-article/ho_2027_large_boxes/assets/img/components/reward-group/2_takeout_hotpot.75ac0b.png" alt="Copper Hot Pot">Copper Hot Pot</div>
+          <div class="item"><img loading="lazy" src="https://content-wg.gcdn.co/locdoc/rich-article/ho_2027_large_boxes/assets/img/components/reward-group/4_takeout_baozi.00a8a2.png" alt="Baozi Station">Baozi Station</div>
+          <div class="item"><img loading="lazy" src="https://content-wg.gcdn.co/locdoc/rich-article/ho_2027_large_boxes/assets/img/components/reward-group/5_takeout_nightmarket.e06462.png" alt="Street Kitchen">Street Kitchen</div>
+        </div>
+      </details>
+      <details>
+        <summary>Dekorationen</summary>
+        <div class="grid">
+          <div class="item"><img loading="lazy" src="https://content-wg.gcdn.co/locdoc/rich-article/ho_2027_large_boxes/assets/img/components/reward-group/decorations_1.5163a9.png" alt="Decorations">Dekorationen</div>
+          <div class="item"><img loading="lazy" src="https://content-wg.gcdn.co/locdoc/rich-article/ho_2027_large_boxes/assets/img/components/reward-group/tree_colors.89a360.png" alt="Tree Color">Tree Color</div>
+        </div>
+      </details>
+    </section>
+  </main>
+</div>
+
+<script>
+  const $ = id => document.getElementById(id);
+  const GOLD_BOX = 250;
+  let P_HIGH = 0.024, PITY = 50, offers = [], bundles = [];
+
+  const fmt = (n, d = 0) => n.toLocaleString('de-CH', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+  // Angebote: Gold-Pakete + Bundles, jeweils mit CHF pro 1.000 Gold
+  function buildOffers(prices) {
+    const list = [];
+    prices.gold_pakete.forEach(p => list.push({
+      name: `${fmt(p.gold)} Gold`, gold: p.gold, chf: p.chf, zugabe: '', bundle: false
+    }));
+    prices.gold_bundles.forEach(b => list.push({
+      name: b.name, gold: b.gold, chf: b.chf, zugabe: b.zugabe, bundle: true, rabatt: b.rabatt
+    }));
+    list.forEach(o => o.per1k = o.chf / o.gold * 1000);
+    list.sort((a, b) => a.per1k - b.per1k);
+    return list;
+  }
+
+  function renderGoldTable() {
+    const best = offers[0];
+    $('gold-rows').innerHTML = offers.map(o => `
+      <tr class="${o === best ? 'best' : ''}">
+        <td>${esc(o.name)}${o.bundle ? '<span class="tag">Bundle</span>' : ''}${o.zugabe ? `<span class="zugabe">+ ${esc(o.zugabe)}</span>` : ''}</td>
+        <td>${fmt(o.gold)}</td>
+        <td>${fmt(o.chf, 2)}</td>
+        <td>${fmt(o.per1k, 2)}</td>
+        <td class="nval">${fmt(goldValueFor(o.per1k), 2)}</td>
+      </tr>`).join('');
+    const n = Math.max(0, Math.floor(+$('boxes').value || 0));
+    $('foot-n').textContent = fmt(n);
+    $('foot-gold').textContent = fmt(n * GOLD_BOX) + ' Gold';
+  }
+
+  // CHF-Wert des Golds aus N Boxen zum jeweiligen Angebotspreis
+  function goldValueFor(per1k) {
+    const n = Math.max(0, Math.floor(+$('boxes').value || 0));
+    return n * GOLD_BOX * per1k / 1000;
+  }
+
+  function renderOfferSelect() {
+    const sel = $('offer');
+    sel.innerHTML = offers.map((o, i) =>
+      `<option value="${i}">${esc(o.name)} – ${fmt(o.per1k, 2)} CHF/1k</option>`).join('');
+    const def = offers.findIndex(o => !o.bundle && o.gold === 1000);
+    sel.value = def >= 0 ? def : 0;
+  }
+
+  function renderGroups(groups) {
+    $('groups').innerHTML = groups.map(g => `
+      <details>
+        <summary>${esc(g.name)} – ${fmt(g.rate, 2)} %</summary>
+        <table>
+          <thead><tr><th>Inhalt</th><th>Anteil in der Gruppe</th></tr></thead>
+          <tbody>${g.unter.map(u => `<tr><td>${esc(u.name)}</td><td>${fmt(u.anteil, u.anteil % 1 ? 2 : 0)} %</td></tr>`).join('')}</tbody>
+        </table>
+        ${g.hinweis ? `<p class="muted">${esc(g.hinweis)}</p>` : ''}
+      </details>`).join('');
+  }
+
+  function update() {
+    if (offers.length) renderGoldTable();
+    const n = Math.max(0, Math.floor(+$('boxes').value || 0));
+    const price = Math.max(0, +$('price').value || 0);
+    const disc = Math.min(100, Math.max(0, +$('discount').value || 0));
+    const offer = offers[+$('offer').value] || { per1k: 0 };
+    const per1k = offer.per1k || 0;
+
+    const goldPerBox = GOLD_BOX * per1k / 1000;           // CHF Gold-Wert pro Box
+    const bsel = bundles[$('bundle').value];               // Bundle gewählt?
+    const total = bsel ? bsel.eur * (+$('eurchf').value || 0) : n * price * (1 - disc / 100); // CHF Kosten
+    const goldTotal = n * goldPerBox;
+
+    $('gold-value').textContent = fmt(goldPerBox, 2) + ' CHF';
+    $('gold-total-value').textContent = fmt(goldTotal, 2) + ' CHF';
+    $('cost').textContent = fmt(total, 2) + ' CHF';
+    $('cost-box').textContent = fmt(n ? total / n : 0, 2) + ' CHF';
+    $('net').textContent = fmt(goldTotal - total, 2) + ' CHF';
+    $('total-gold').textContent = fmt(n * GOLD_BOX) + ' Gold';
+
+    $('p-box').textContent = fmt(P_HIGH * 100, 1) + ' %';
+    $('p-hit').textContent = fmt((n >= PITY ? 1 : 1 - Math.pow(1 - P_HIGH, n)) * 100, 1) + ' %';
+    $('pity').textContent = PITY + ' Öffnungen';
+  }
+
+  async function load() {
+    const [boxes, prices] = await Promise.all([
+      fetch('large-boxes.json').then(r => r.json()),
+      fetch('../general/prices.json').then(r => r.json())
+    ]);
+    P_HIGH = boxes.pity.chance_pro_box;
+    PITY = boxes.pity.tier_viii_x_premium_garantie_nach;
+    offers = buildOffers(prices);
+    bundles = boxes.bundles.preise_eur;
+    $('bundle').innerHTML = '<option value="">— kein Bundle —</option>' + bundles.map((b, i) =>
+      `<option value="${i}">${b.boxen} Boxen (${esc(b.typ)}, −${b.rabatt} %) – €${fmt(b.eur, 2)}</option>`).join('');
+    renderGoldTable();
+    renderOfferSelect();
+    renderGroups(boxes.drop_gruppen);
+    update();
+  }
+
+  ['boxes','price','discount','offer','eurchf'].forEach(id => $(id).addEventListener('input', update));
+  $('bundle').addEventListener('input', () => {
+    const b = bundles[$('bundle').value];
+    if (b) $('boxes').value = b.boxen;
+    update();
+  });
+
+  load().catch(err => {
+    console.error(err);
+    $('gold-rows').innerHTML = `<tr><td colspan="4">Daten konnten nicht geladen werden.</td></tr>`;
+    document.querySelector('main').insertAdjacentHTML('afterbegin',
+      '<div class="card err">Daten nicht geladen. Die Seite muss über den lokalen Server laufen (http://127.0.0.1:8000/holidayops27/index.html), nicht per Doppelklick.</div>');
+    update();
+  });
+</script>
+</body>
+</html>

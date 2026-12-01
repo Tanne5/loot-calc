@@ -1,0 +1,23 @@
+{
+  "stand": "2026-12-01",
+  "waehrung": "CHF",
+  "inkl_mwst": true,
+  "quelle": "https://wargaming.net/shop/wot/gold/",
+  "gold_pakete": [
+    { "gold": 500, "chf": 2.28 },
+    { "gold": 1000, "chf": 4.30 },
+    { "gold": 2500, "chf": 10.06 },
+    { "gold": 5000, "chf": 19.07 },
+    { "gold": 8000, "chf": 29.45 },
+    { "gold": 10000, "chf": 36.19 },
+    { "gold": 14500, "chf": 50.54 },
+    { "gold": 30500, "chf": 101.10 }
+  ],
+  "gold_bundles": [
+    { "name": "Fort Knox", "gold": 12500, "zugabe": "12.500.000 Credits", "chf": 101.11, "rabatt": 30 },
+    { "name": "Jackpot!", "gold": 8500, "zugabe": "10.000.000 Credits", "chf": 83.58, "rabatt": 25 },
+    { "name": "Care Package", "gold": 5000, "zugabe": "5.000.000 Credits", "chf": 48.52, "rabatt": 20 },
+    { "name": "Million Credit Bundle", "gold": 2500, "zugabe": "1.000.000 Credits", "chf": 16.17, "rabatt": 15 },
+    { "name": "Lieutenant's Pay", "gold": 1500, "zugabe": "800.000 Credits, 7 Tage Premium", "chf": 12.73, "rabatt": 30 }
+  ]
+}
