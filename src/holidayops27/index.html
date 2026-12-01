@@ -17,30 +17,32 @@
   h1 { font-size:30px; margin:0 0 4px; }
   .sub { color:var(--muted); margin:0 0 4px; }
   .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:20px; }
-  .card + .card { margin-top:20px; }
   h2 { font-size:20px; margin:0 0 12px; }
-  h3 { font-size:17px; margin:16px 0 8px; }
+  h3 { font-size:17px; margin:18px 0 6px; }
   aside.card { position:static; }
   table { width:100%; border-collapse:collapse; font-size:15px; }
   th, td { padding:8px 6px; text-align:right; border-bottom:1px solid var(--border); }
   th:first-child, td:first-child { text-align:left; }
   th { color:var(--muted); font-weight:600; font-size:13px; text-transform:uppercase; letter-spacing:.03em; }
   tr.best td { color:var(--good); font-weight:700; }
-  td.nval { font-variant-numeric:tabular-nums; }
   tr.foot td { font-weight:700; color:var(--accent); border-top:2px solid var(--accent); border-bottom:none; text-align:left; font-size:16px; padding-top:12px; }
+  td.nval { font-variant-numeric:tabular-nums; }
   .tag { display:inline-block; font-size:12px; background:var(--chip); color:var(--accent); border-radius:6px; padding:1px 6px; margin-left:6px; }
   .zugabe { color:var(--muted); font-size:13px; display:block; }
   .field { display:flex; justify-content:space-between; align-items:center; gap:12px; margin:12px 0; }
   .field label { font-weight:600; }
-  input[type=number], select { font:inherit; padding:8px 10px; border:1px solid var(--border); border-radius:8px; background:var(--bg); color:var(--text); }
-  input[type=number] { width:140px; text-align:right; }
-  select { width:100%; }
-  .stat { display:flex; justify-content:space-between; gap:12px; padding:10px 0; border-bottom:1px dashed var(--border); }
-  .stat:last-child { border-bottom:none; }
-  .stat b { font-variant-numeric:tabular-nums; font-size:18px; }
+  input[type=number] { font:inherit; width:160px; padding:10px 12px; border:1px solid var(--border); border-radius:8px; background:var(--bg); color:var(--text); text-align:right; font-size:18px; }
+  button { font:inherit; font-weight:700; font-size:18px; padding:12px 22px; border:none; border-radius:10px; background:var(--accent); color:#fff; cursor:pointer; }
+  button:hover { filter:brightness(1.08); }
+  .stats { display:grid; grid-template-columns:repeat(auto-fill, minmax(190px,1fr)); gap:12px; }
+  .stat { background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:12px; }
+  .stat span { display:block; color:var(--muted); font-size:13px; }
+  .stat b { font-size:22px; font-variant-numeric:tabular-nums; }
+  ul.hits { margin:6px 0 0; padding-left:20px; }
+  ul.hits li { margin:2px 0; }
+  .dup { color:var(--muted); font-size:14px; }
   .big { font-size:34px; font-weight:800; color:var(--accent); font-variant-numeric:tabular-nums; }
   .muted { color:var(--muted); font-size:14px; }
-  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
   .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(120px,1fr)); gap:10px; margin:8px 0 4px; }
   .item { text-align:center; font-size:13px; color:var(--muted); }
   .item img { width:100%; height:84px; object-fit:contain; background:var(--bg); border-radius:8px; }
@@ -50,8 +52,6 @@
   code { background:var(--chip); padding:1px 5px; border-radius:5px; font-size:14px; }
   @media (max-width: 900px) {
     .wrap { grid-template-columns:1fr; padding:16px; }
-    aside.card { position:static; }
-    .grid2 { grid-template-columns:1fr; }
   }
 </style>
 </head>
@@ -62,7 +62,7 @@
     <p class="sub">Preise in CHF inkl. MwSt. · Quellen: <code>general/prices.json</code>, <code>holidayops27/large-boxes.json</code></p>
   </header>
 
-  <aside class="card" id="goldpanel">
+  <aside class="card">
     <h2>Goldpreise</h2>
     <p class="muted">CHF pro 1.000 Gold, sortiert nach Preis. Bundles enthalten zusätzlich Credits/Premium; hier zählt nur das Gold.</p>
     <table>
@@ -74,34 +74,15 @@
 
   <main>
     <section class="card">
-      <h2>Rechner</h2>
-      <div class="field"><label for="offer">Gold-Angebot für die Berechnung</label><select id="offer"></select></div>
-      <div class="field"><label for="boxes">Anzahl Large Boxes</label><input type="number" id="boxes" min="0" value="50" step="1"></div>
-      <div class="field"><label for="bundle">Bundle (EUR, 2025/2026)</label><select id="bundle"></select></div>
-      <div class="field"><label for="eurchf">Kurs EUR → CHF</label><input type="number" id="eurchf" min="0" value="0.94" step="0.01"></div>
-      <div class="field"><label for="price">Eigener Preis pro Box (CHF)</label><input type="number" id="price" min="0" value="0" step="0.01"></div>
-      <div class="field"><label for="discount">Bundle-Rabatt (%)</label><input type="number" id="discount" min="0" max="100" value="0" step="1"></div>
-      <p class="muted">Bundle-Preise in EUR (Store, 2025 und 2026 gleich laut Quellen). Bundle wählen setzt die Boxenzahl. Der Kurs ist eine Annahme (~0,93–0,95), bitte anpassen. Ohne Bundle zählt der eigene CHF-Preis pro Box.</p>
+      <h2>Boxen öffnen</h2>
+      <div class="field"><label for="boxes">Anzahl Large Boxes</label><input type="number" id="boxes" min="1" max="5000" value="50" step="1"></div>
+      <div class="field"><span></span><button id="open">Öffnen</button></div>
+      <p class="muted">Simuliert nach den Drop-Raten der Seite. Die Gruppen addieren sich auf 136 %, deshalb werden sie normiert. Tier-VIII–X-Pity (50) und Duplikat-Gold sind eingebaut.</p>
     </section>
 
-    <div class="grid2" style="margin-top:20px">
-      <section class="card">
-        <h2>Kosten & Gold</h2>
-        <div class="stat"><span>Gesamtkosten</span><b id="cost">–</b></div>
-        <div class="stat"><span>Kosten pro Box</span><b id="cost-box">–</b></div>
-        <div class="stat"><span>Gold-Wert pro Box</span><b id="gold-value">–</b></div>
-        <div class="stat"><span>Gold-Wert gesamt</span><b id="gold-total-value">–</b></div>
-        <div class="stat"><span>Gold-Wert minus Kosten</span><b id="net">–</b></div>
-        <div class="stat"><span>Gold gesamt</span><b id="total-gold">–</b></div>
-      </section>
-      <section class="card">
-        <h2>Tier VIII–X Premium</h2>
-        <div class="stat"><span>Chance pro Box</span><b id="p-box">–</b></div>
-        <div class="stat"><span>Chance mind. ein Treffer</span><b id="p-hit">–</b></div>
-        <div class="stat"><span>Garantie ab</span><b id="pity">–</b></div>
-        <p class="muted">Bei 50 Öffnungen ohne Treffer ist der nächste garantiert. Der Zähler resettet sich bei einem Treffer.</p>
-      </section>
-    </div>
+    <section class="card" id="result" style="margin-top:20px">
+      <p class="muted">Noch nichts geöffnet.</p>
+    </section>
 
     <section class="card" style="margin-top:20px">
       <h2>Drop-Gruppen</h2>
@@ -180,29 +161,36 @@
 
 <script>
   const $ = id => document.getElementById(id);
-  const GOLD_BOX = 250;
-  let P_HIGH = 0.024, PITY = 50, offers = [], bundles = [];
+  const GOLD_BOX = 250, RES_BOX = 200;      // 250 Gold + 50 Boxtyp + 150 Zufall
+  const MAX_BOXES = 5000;
+  let B = null, offers = [];
 
   const fmt = (n, d = 0) => n.toLocaleString('de-CH', { minimumFractionDigits: d, maximumFractionDigits: d });
   const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const baseName = s => s.replace(/ \([^)]*\)$/, '');   // "AMX 29 Belier (X)" -> "AMX 29 Belier"
 
-  // Angebote: Gold-Pakete + Bundles, jeweils mit CHF pro 1.000 Gold
   function buildOffers(prices) {
     const list = [];
-    prices.gold_pakete.forEach(p => list.push({
-      name: `${fmt(p.gold)} Gold`, gold: p.gold, chf: p.chf, zugabe: '', bundle: false
-    }));
-    prices.gold_bundles.forEach(b => list.push({
-      name: b.name, gold: b.gold, chf: b.chf, zugabe: b.zugabe, bundle: true, rabatt: b.rabatt
-    }));
+    prices.gold_pakete.forEach(p => list.push({ name: `${fmt(p.gold)} Gold`, gold: p.gold, chf: p.chf, zugabe: '', bundle: false }));
+    prices.gold_bundles.forEach(b => list.push({ name: b.name, gold: b.gold, chf: b.chf, zugabe: b.zugabe, bundle: true }));
     list.forEach(o => o.per1k = o.chf / o.gold * 1000);
     list.sort((a, b) => a.per1k - b.per1k);
     return list;
   }
 
+  function boxCount() {
+    return Math.min(MAX_BOXES, Math.max(0, Math.floor(+$('boxes').value || 0)));
+  }
+
+  // CHF-Wert des Golds aus N Boxen zum jeweiligen Angebotspreis
+  function goldValueFor(per1k) {
+    return boxCount() * GOLD_BOX * per1k / 1000;
+  }
+
   function renderGoldTable() {
     const best = offers[0];
-    $('gold-rows').innerHTML = offers.map(o => `
+    const shown = offers.filter(o => o.gold === 30500 && !o.bundle);   // nur das 30'500-Gold-Paket
+    $('gold-rows').innerHTML = shown.map(o => `
       <tr class="${o === best ? 'best' : ''}">
         <td>${esc(o.name)}${o.bundle ? '<span class="tag">Bundle</span>' : ''}${o.zugabe ? `<span class="zugabe">+ ${esc(o.zugabe)}</span>` : ''}</td>
         <td>${fmt(o.gold)}</td>
@@ -210,23 +198,9 @@
         <td>${fmt(o.per1k, 2)}</td>
         <td class="nval">${fmt(goldValueFor(o.per1k), 2)}</td>
       </tr>`).join('');
-    const n = Math.max(0, Math.floor(+$('boxes').value || 0));
+    const n = boxCount();
     $('foot-n').textContent = fmt(n);
     $('foot-gold').textContent = fmt(n * GOLD_BOX) + ' Gold';
-  }
-
-  // CHF-Wert des Golds aus N Boxen zum jeweiligen Angebotspreis
-  function goldValueFor(per1k) {
-    const n = Math.max(0, Math.floor(+$('boxes').value || 0));
-    return n * GOLD_BOX * per1k / 1000;
-  }
-
-  function renderOfferSelect() {
-    const sel = $('offer');
-    sel.innerHTML = offers.map((o, i) =>
-      `<option value="${i}">${esc(o.name)} – ${fmt(o.per1k, 2)} CHF/1k</option>`).join('');
-    const def = offers.findIndex(o => !o.bundle && o.gold === 1000);
-    sel.value = def >= 0 ? def : 0;
   }
 
   function renderGroups(groups) {
@@ -241,29 +215,114 @@
       </details>`).join('');
   }
 
-  function update() {
-    if (offers.length) renderGoldTable();
-    const n = Math.max(0, Math.floor(+$('boxes').value || 0));
-    const price = Math.max(0, +$('price').value || 0);
-    const disc = Math.min(100, Math.max(0, +$('discount').value || 0));
-    const offer = offers[+$('offer').value] || { per1k: 0 };
-    const per1k = offer.per1k || 0;
+  // Gewichtete Zufallsauswahl (Gewichte müssen nicht 100 ergeben)
+  function pick(items, w) {
+    const sum = items.reduce((s, x) => s + w(x), 0);
+    let r = Math.random() * sum;
+    for (const it of items) { r -= w(it); if (r <= 0) return it; }
+    return items[items.length - 1];
+  }
 
-    const goldPerBox = GOLD_BOX * per1k / 1000;           // CHF Gold-Wert pro Box
-    const bsel = bundles[$('bundle').value];               // Bundle gewählt?
-    const total = bsel ? bsel.eur * (+$('eurchf').value || 0) : n * price * (1 - disc / 100); // CHF Kosten
-    const goldTotal = n * goldPerBox;
+  function simulate(n) {
+    const groups = B.drop_gruppen;
+    const high = groups.find(g => g.name.startsWith('Tier VIII'));
+    const low = groups.find(g => g.name.startsWith('Tier II'));
+    const styles = groups.find(g => g.name === '3D-Style');
+    const attach = groups.find(g => g.name === '3D-Attachment');
+    const deco = groups.find(g => g.name === 'Dekoration');
+    const list = groups.find(g => g.name === 'Items aus Liste');
 
-    $('gold-value').textContent = fmt(goldPerBox, 2) + ' CHF';
-    $('gold-total-value').textContent = fmt(goldTotal, 2) + ' CHF';
-    $('cost').textContent = fmt(total, 2) + ' CHF';
-    $('cost-box').textContent = fmt(n ? total / n : 0, 2) + ' CHF';
-    $('net').textContent = fmt(goldTotal - total, 2) + ' CHF';
-    $('total-gold').textContent = fmt(n * GOLD_BOX) + ' Gold';
+    const dupGold = B.duplikat_gold;
+    const st = {
+      gold: 0, res: 0, credits: 0, premDays: 0, dupGold: 0, dupCount: 0, forced: 0,
+      high: [], low: [], styles: [], attach: [], deco: 0, tree: 0, listGold: 0
+    };
+    const ownedHigh = new Set(), ownedLow = new Set(), ownedStyle = new Set();
+    let sinceHigh = 0;   // Boxen seit dem letzten Tier-VIII–X-Treffer
 
-    $('p-box').textContent = fmt(P_HIGH * 100, 1) + ' %';
-    $('p-hit').textContent = fmt((n >= PITY ? 1 : 1 - Math.pow(1 - P_HIGH, n)) * 100, 1) + ' %';
-    $('pity').textContent = PITY + ' Öffnungen';
+    for (let i = 0; i < n; i++) {
+      st.gold += GOLD_BOX;
+      st.res += RES_BOX;
+
+      // Pity: nach 49 Boxen ohne Treffer ist die nächste garantiert
+      let g;
+      if (sinceHigh >= 49) { g = high; st.forced++; }
+      else g = pick(groups, x => x.rate);
+
+      if (g === high) sinceHigh = 0; else sinceHigh++;
+
+      if (g === list) {
+        const it = pick(g.unter, x => x.anteil);
+        const name = it.name;
+        if (/Gold/.test(name)) { const v = parseInt(name); st.gold += v; st.listGold += v; }
+        else if (/Credits/.test(name)) st.credits += parseInt(name);
+        else if (/Tag/.test(name)) st.premDays += parseInt(name);
+      }
+      else if (g === high) {
+        // Keine Duplikate, solange nicht alle sechs besessen werden
+        const pool = g.unter.filter(u => !ownedHigh.has(baseName(u.name)));
+        let it, dup = false;
+        if (pool.length) it = pick(pool, x => x.anteil);
+        else { it = pick(g.unter, x => x.anteil); dup = true; }
+        const key = baseName(it.name);
+        if (dup) { const v = dupGold[key] || 0; st.dupGold += v; st.dupCount++; st.gold += v; }
+        else ownedHigh.add(key);
+        st.high.push(it.name + (dup ? ' – Duplikat' + (dupGold[key] ? ` (+${fmt(dupGold[key])} Gold)` : '') : ''));
+      }
+      else if (g === low) {
+        const it = pick(g.unter, x => x.anteil);
+        const key = baseName(it.name);
+        if (ownedLow.has(key)) { const v = dupGold[key] || 0; st.dupGold += v; st.gold += v; st.dupCount++; st.low.push(it.name + ` – Duplikat (+${fmt(v)} Gold)`); }
+        else { ownedLow.add(key); st.low.push(it.name); }
+      }
+      else if (g === styles) {
+        const pool = g.unter.filter(u => !ownedStyle.has(u.name));
+        if (pool.length) { const it = pick(pool, x => x.anteil); ownedStyle.add(it.name); st.styles.push(it.name); }
+        else st.styles.push('(alle Styles bereits besessen)');
+      }
+      else if (g === attach) {
+        st.attach.push(pick(g.unter, x => x.anteil).name);
+      }
+      else if (g === deco) {
+        const it = pick(g.unter, x => x.anteil);
+        if (/Tree/.test(it.name)) st.tree++; else st.deco++;
+      }
+    }
+    return st;
+  }
+
+  function list(items) {
+    if (!items.length) return '<p class="muted">keine</p>';
+    return `<ul class="hits">${items.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+  }
+
+  function renderResult(n, st) {
+    $('result').innerHTML = `
+      <h2>Ergebnis: ${fmt(n)} Boxen</h2>
+      <div class="stats">
+        <div class="stat"><span>Gold gesamt</span><b>${fmt(st.gold)}</b></div>
+        <div class="stat"><span>Gold aus Drops</span><b>${fmt(st.listGold)}</b></div>
+        <div class="stat"><span>Ressourcen</span><b>${fmt(st.res)}</b></div>
+        <div class="stat"><span>Credits (Drops)</span><b>${fmt(st.credits)}</b></div>
+        <div class="stat"><span>Premium-Tage (Drops)</span><b>${fmt(st.premDays)}</b></div>
+        <div class="stat"><span>Duplikat-Gold</span><b>${fmt(st.dupGold)}</b></div>
+        <div class="stat"><span>Tier VIII–X Premium</span><b>${st.high.length}</b></div>
+        <div class="stat"><span>Pity-Garantien</span><b>${st.forced}</b></div>
+      </div>
+      <h3>Tier VIII–X Premium (${st.high.length})</h3>${list(st.high)}
+      <h3>Tier II–V Premium (${st.low.length})</h3>${list(st.low)}
+      <h3>3D-Styles (${st.styles.length})</h3>${list(st.styles)}
+      <h3>3D-Attachments (${st.attach.length})</h3>${list(st.attach)}
+      <h3>Dekorationen</h3><p>${fmt(st.deco)} Dekorationen, ${fmt(st.tree)} Tree Colors</p>
+      <p class="muted">Eine Simulation, keine Garantie für den Ausgang. Ein neuer Klick auf „Öffnen“ würfelt neu.</p>`;
+  }
+
+  function open() {
+    if (!B) return;
+    const n = boxCount();
+    if (n === 0) { $('result').innerHTML = '<p class="muted">Bitte mindestens 1 Box eingeben.</p>'; return; }
+    renderResult(n, simulate(n));
+    renderGoldTable();
   }
 
   async function load() {
@@ -271,31 +330,19 @@
       fetch('large-boxes.json').then(r => r.json()),
       fetch('../general/prices.json').then(r => r.json())
     ]);
-    P_HIGH = boxes.pity.chance_pro_box;
-    PITY = boxes.pity.tier_viii_x_premium_garantie_nach;
+    B = boxes;
     offers = buildOffers(prices);
-    bundles = boxes.bundles.preise_eur;
-    $('bundle').innerHTML = '<option value="">— kein Bundle —</option>' + bundles.map((b, i) =>
-      `<option value="${i}">${b.boxen} Boxen (${esc(b.typ)}, −${b.rabatt} %) – €${fmt(b.eur, 2)}</option>`).join('');
     renderGoldTable();
-    renderOfferSelect();
     renderGroups(boxes.drop_gruppen);
-    update();
   }
 
-  ['boxes','price','discount','offer','eurchf'].forEach(id => $(id).addEventListener('input', update));
-  $('bundle').addEventListener('input', () => {
-    const b = bundles[$('bundle').value];
-    if (b) $('boxes').value = b.boxen;
-    update();
-  });
+  $('boxes').addEventListener('input', renderGoldTable);
+  $('open').addEventListener('click', open);
 
   load().catch(err => {
     console.error(err);
-    $('gold-rows').innerHTML = `<tr><td colspan="4">Daten konnten nicht geladen werden.</td></tr>`;
-    document.querySelector('main').insertAdjacentHTML('afterbegin',
-      '<div class="card err">Daten nicht geladen. Die Seite muss über den lokalen Server laufen (http://127.0.0.1:8000/holidayops27/index.html), nicht per Doppelklick.</div>');
-    update();
+    $('gold-rows').innerHTML = `<tr><td colspan="5">Daten konnten nicht geladen werden.</td></tr>`;
+    $('result').innerHTML = '<div class="err">Daten nicht geladen. Die Seite muss über den Live-Link oder einen lokalen Server laufen, nicht per Doppelklick.</div>';
   });
 </script>
 </body>
